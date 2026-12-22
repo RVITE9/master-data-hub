@@ -1,0 +1,24 @@
+# Decisions taken by the data stewards on pairs from the review queue.
+# They are applied on every run, so a decision is taken once and the same
+# pair never comes back to the queue.
+#   match:    merge the two records even if the score is below auto_match
+#   no_match: keep them apart even if the score says otherwise
+# Conflicts still apply: a match that would put two different valid RFCs
+# in one golden record is rejected and reported.
+
+decisions:
+  - domain: customer
+    left: app:u000775
+    right: crm:001A000040
+    decision: no_match
+    reason: Two stores with the same name in different towns; the sales rep confirmed they are not related.
+    decided_by: Customer Master Data team
+    decided_on: 2026-06-15
+
+  - domain: customer
+    left: crm:001A001151
+    right: crm:001A001153
+    decision: match
+    reason: Same restaurant opened twice in the CRM; the older account still has the previous address.
+    decided_by: Customer Master Data team
+    decided_on: 2026-06-15

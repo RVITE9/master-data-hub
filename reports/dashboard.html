@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master data scorecard</title><style>
+.viz-root { color-scheme: light; --surface-1: #ffffff; --surface-2: #f5f5f4; --border: #e4e4e2;
+  --text-primary: #191919; --text-secondary: #666666; --series-1: #257de0; --track: #ececea;
+  --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text-primary);
+  background: var(--surface-1); max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root { color-scheme: dark; --surface-1: #191919;
+    --surface-2: #222221; --border: #333331; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --series-1: #338ced; --track: #2c2c2a; }
+}
+:root[data-theme="dark"] .viz-root { color-scheme: dark; --surface-1: #191919; --surface-2: #222221;
+  --border: #333331; --text-primary: #efefef; --text-secondary: #9c9c9c; --series-1: #338ced; --track: #2c2c2a; }
+body { margin: 0; background: var(--surface-1); }
+h1 { font-size: 24px; margin: 0 0 4px; } h2 { font-size: 17px; margin: 36px 0 10px; }
+.sub { color: var(--text-secondary); margin: 0 0 24px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.tile { background: var(--surface-2); border-radius: 10px; padding: 14px 16px; }
+.tile .v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .l { color: var(--text-secondary); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th { color: var(--text-secondary); font-weight: 500; font-size: 12px; }
+td.num { text-align: right; }
+.bar { display: flex; align-items: center; gap: 8px; min-width: 120px; }
+.bar .track { flex: 1; height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--series-1); border-radius: 0 4px 4px 0; }
+.bar .txt { width: 48px; text-align: right; }
+.bar[title] { cursor: default; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.pass .dot { background: var(--good); } .warn .dot { background: var(--warning); } .fail .dot { background: var(--critical); }
+.muted { color: var(--text-secondary); }
+</style></head><body><main class="viz-root">
+<h1>Master data scorecard</h1>
+<p class="sub">Customers and products from six systems, matched into golden records. Synthetic data. Rebuilt by <code>python -m mdh.pipeline</code>.</p>
+<div class="tiles"><div class="tile"><div class="v">2,532 → 1,479</div><div class="l">customer records → golden customers</div></div><div class="tile"><div class="v">160 → 66</div><div class="l">product records → golden products</div></div><div class="tile"><div class="v">100.0%</div><div class="l">of customer merges are correct</div></div><div class="tile"><div class="v">11</div><div class="l">pairs waiting for a steward</div></div><div class="tile"><div class="v">10 of 16</div><div class="l">quality rules pass</div></div><div class="tile"><div class="v">Certified</div><div class="l">run status</div></div></div>
+<h2>Customer sources: share of records with each attribute</h2>
+<table><thead><tr><th>Source</th><th>Owner</th><th class="num">Records</th><th class="num">Duplicates inside</th><th>RFC</th><th>Phone</th><th>Email</th><th>Street</th><th>Postal code</th></tr></thead><tbody>
+<tr><td>ERP, billing and credit</td><td class="muted">Credit and Collections</td><td class="num">1,077</td><td class="num">30</td><td><div class="bar" title="RFC in ERP, billing and credit: 97.1% of records have it, 91.9% of those are valid"><div class="track"><div class="fill" style="width:97.1%"></div></div><span class="txt">97%</span></div></td><td><div class="bar" title="Phone in ERP, billing and credit: 84.1% of records have it, 100.0% of those are valid"><div class="track"><div class="fill" style="width:84.1%"></div></div><span class="txt">84%</span></div></td><td><span class="muted">not captured</span></td><td><div class="bar" title="Street in ERP, billing and credit: 100.0% of records have it"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td><td><div class="bar" title="Postal code in ERP, billing and credit: 100.0% of records have it, 100.0% of those are valid"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td></tr>
+<tr><td>CRM, accounts created by the sales force</td><td class="muted">Sales Operations</td><td class="num">971</td><td class="num">66</td><td><div class="bar" title="RFC in CRM, accounts created by the sales force: 28.4% of records have it, 100.0% of those are valid"><div class="track"><div class="fill" style="width:28.4%"></div></div><span class="txt">28%</span></div></td><td><div class="bar" title="Phone in CRM, accounts created by the sales force: 81.3% of records have it, 100.0% of those are valid"><div class="track"><div class="fill" style="width:81.3%"></div></div><span class="txt">81%</span></div></td><td><div class="bar" title="Email in CRM, accounts created by the sales force: 76.8% of records have it, 100.0% of those are valid"><div class="track"><div class="fill" style="width:76.8%"></div></div><span class="txt">77%</span></div></td><td><div class="bar" title="Street in CRM, accounts created by the sales force: 100.0% of records have it"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td><td><div class="bar" title="Postal code in CRM, accounts created by the sales force: 78.3% of records have it, 100.0% of those are valid"><div class="track"><div class="fill" style="width:78.3%"></div></div><span class="txt">78%</span></div></td></tr>
+<tr><td>B2B ordering app, self sign-up</td><td class="muted">E-commerce</td><td class="num">484</td><td class="num">0</td><td><span class="muted">not captured</span></td><td><div class="bar" title="Phone in B2B ordering app, self sign-up: 100.0% of records have it, 100.0% of those are valid"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td><td><div class="bar" title="Email in B2B ordering app, self sign-up: 100.0% of records have it, 100.0% of those are valid"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td><td><span class="muted">not captured</span></td><td><div class="bar" title="Postal code in B2B ordering app, self sign-up: 100.0% of records have it, 100.0% of those are valid"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td></tr>
+</tbody></table>
+<h2>Product sources: share of records with each attribute</h2>
+<table><thead><tr><th>Source</th><th>Owner</th><th class="num">Records</th><th class="num">Duplicates inside</th><th>GTIN</th><th>Brand</th><th>Net content</th><th>Category</th></tr></thead><tbody>
+<tr><td>ERP, material master</td><td class="muted">Supply Chain Planning</td><td class="num">66</td><td class="num">10</td><td><div class="bar" title="GTIN in ERP, material master: 97.0% of records have it, 90.6% of those are valid"><div class="track"><div class="fill" style="width:97.0%"></div></div><span class="txt">97%</span></div></td><td><div class="bar" title="Brand in ERP, material master: 100.0% of records have it"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td><td><div class="bar" title="Net content in ERP, material master: 100.0% of records have it"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td><td><div class="bar" title="Category in ERP, material master: 100.0% of records have it"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td></tr>
+<tr><td>PIM, product information</td><td class="muted">Category Management</td><td class="num">53</td><td class="num">0</td><td><div class="bar" title="GTIN in PIM, product information: 100.0% of records have it, 100.0% of those are valid"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td><td><div class="bar" title="Brand in PIM, product information: 100.0% of records have it"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td><td><div class="bar" title="Net content in PIM, product information: 100.0% of records have it"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td><td><div class="bar" title="Category in PIM, product information: 100.0% of records have it"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td></tr>
+<tr><td>Wholesaler catalog feed</td><td class="muted">Wholesale channel team</td><td class="num">41</td><td class="num">0</td><td><div class="bar" title="GTIN in Wholesaler catalog feed: 87.8% of records have it, 100.0% of those are valid"><div class="track"><div class="fill" style="width:87.8%"></div></div><span class="txt">88%</span></div></td><td><div class="bar" title="Brand in Wholesaler catalog feed: 100.0% of records have it"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td><td><div class="bar" title="Net content in Wholesaler catalog feed: 100.0% of records have it"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td><td><div class="bar" title="Category in Wholesaler catalog feed: 100.0% of records have it"><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="txt">100%</span></div></td></tr>
+</tbody></table>
+<h2>Quality rules</h2><table><thead><tr><th>Result</th><th>Rule</th><th>Owner</th><th>Detail</th></tr></thead><tbody>
+<tr><td><span class="status pass"><span class="dot"></span>Pass</span></td><td><code>erp_customer_rfc_present</code></td><td class="muted">Credit and Collections</td><td>1,046 of 1,077 records have tax_id</td></tr>
+<tr><td><span class="status warn"><span class="dot"></span>Below target</span></td><td><code>erp_customer_rfc_valid</code></td><td class="muted">Credit and Collections</td><td>961 of 1,046 tax_id values are valid</td></tr>
+<tr><td><span class="status warn"><span class="dot"></span>Below target</span></td><td><code>crm_customer_email_present</code></td><td class="muted">Sales Operations</td><td>746 of 971 records have email</td></tr>
+<tr><td><span class="status pass"><span class="dot"></span>Pass</span></td><td><code>crm_customer_postal_code_present</code></td><td class="muted">Sales Operations</td><td>760 of 971 records have postal_code</td></tr>
+<tr><td><span class="status pass"><span class="dot"></span>Pass</span></td><td><code>customer_phone_valid</code></td><td class="muted">Customer Master Data team</td><td>2,179 of 2,179 phone values are valid</td></tr>
+<tr><td><span class="status pass"><span class="dot"></span>Pass</span></td><td><code>customer_email_valid</code></td><td class="muted">Customer Master Data team</td><td>1,230 of 1,230 email values are valid</td></tr>
+<tr><td><span class="status pass"><span class="dot"></span>Pass</span></td><td><code>customer_records_linked_once</code></td><td class="muted">Customer Master Data team</td><td>0 source records not linked to exactly one golden record</td></tr>
+<tr><td><span class="status pass"><span class="dot"></span>Pass</span></td><td><code>golden_customer_rfc_unique</code></td><td class="muted">Commercial Finance</td><td>0 tax_id values used by more than one record</td></tr>
+<tr><td><span class="status pass"><span class="dot"></span>Pass</span></td><td><code>golden_customer_has_name</code></td><td class="muted">Customer Master Data team</td><td>1,479 of 1,479 records pass</td></tr>
+<tr><td><span class="status warn"><span class="dot"></span>Below target</span></td><td><code>golden_billed_customer_has_rfc</code></td><td class="muted">Commercial Finance</td><td>970 of 1,062 records have tax_id</td></tr>
+<tr><td><span class="status warn"><span class="dot"></span>Below target</span></td><td><code>erp_material_gtin_valid</code></td><td class="muted">Supply Chain Planning</td><td>58 of 64 gtin values are valid</td></tr>
+<tr><td><span class="status warn"><span class="dot"></span>Below target</span></td><td><code>dist_catalog_gtin_present</code></td><td class="muted">Wholesale channel team</td><td>36 of 41 records have gtin</td></tr>
+<tr><td><span class="status pass"><span class="dot"></span>Pass</span></td><td><code>product_records_linked_once</code></td><td class="muted">Product Data team</td><td>0 source records not linked to exactly one golden record</td></tr>
+<tr><td><span class="status pass"><span class="dot"></span>Pass</span></td><td><code>golden_product_gtin_unique</code></td><td class="muted">Category Management</td><td>0 gtin values used by more than one record</td></tr>
+<tr><td><span class="status warn"><span class="dot"></span>Below target</span></td><td><code>golden_product_gtin_present</code></td><td class="muted">Category Management</td><td>65 of 66 records have gtin</td></tr>
+<tr><td><span class="status pass"><span class="dot"></span>Pass</span></td><td><code>golden_product_net_content_present</code></td><td class="muted">Product Data team</td><td>66 of 66 records have net_content</td></tr>
+</tbody></table></main></body></html>

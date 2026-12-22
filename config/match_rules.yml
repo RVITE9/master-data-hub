@@ -1,0 +1,67 @@
+# How records are compared and when two of them are the same customer or
+# the same product.
+#
+# 1. Blocking: only records that share at least one blocking key are
+#    compared. This keeps the number of comparisons small without missing
+#    real pairs.
+# 2. Deterministic rules: a shared strong identifier is a match on its own.
+# 3. Scored comparison: each feature gives a similarity from 0 to 1. The
+#    score is the weighted average over the features both records have, so
+#    a missing phone doesn't count against a pair, it just isn't evidence.
+# 4. Conflicts: two different values of a strong identifier can never end
+#    up in the same golden record, whatever the score says.
+#
+# Pairs at or above auto_match are merged. Pairs between review and
+# auto_match go to the steward queue, as long as at least one feature
+# agrees and nothing contradicts it (a feature below 0.5 counts as a
+# contradiction unless a second feature agrees). The rest are kept apart.
+
+customer:
+  blocking: [tax_id, email, phone, postal_code, name_block]
+  deterministic:
+    - name: same_tax_id
+      attribute: tax_id
+      description: Same valid tax ID (RFC). The generic RFC never counts.
+  conflicts:
+    - attribute: tax_id
+      description: Two different valid RFCs are two legal entities.
+  features:
+    name:        {weight: 0.35, compare: name}
+    phone:       {weight: 0.25, compare: exact}
+    email:       {weight: 0.15, compare: exact}
+    street:      {weight: 0.15, compare: fuzzy}
+    postal_code: {weight: 0.10, compare: exact}
+  agreement:              # similarity at which a feature counts as agreeing
+    name: 0.92
+    street: 0.90
+  min_agreeing_features: 2       # to merge without a steward
+  min_evidence_weight:           # weight of the features both records have
+    auto_match: 0.25
+    review: 0.20
+  max_names_per_contact: 2     # an email or phone used by more differently named businesses is shared, not identifying
+  thresholds:
+    auto_match: 0.82
+    review: 0.62
+
+product:
+  blocking: [gtin, brand_content]
+  deterministic:
+    - name: same_gtin
+      attribute: gtin
+      description: Same valid barcode (GTIN).
+  conflicts:
+    - attribute: gtin
+      description: Two different valid GTINs are two products.
+  features:
+    description: {weight: 0.60, compare: tokens}
+    brand:       {weight: 0.15, compare: exact}
+    net_content: {weight: 0.25, compare: exact}
+  agreement:
+    description: 0.90
+  min_agreeing_features: 3
+  min_evidence_weight:
+    auto_match: 0.80
+    review: 0.60
+  thresholds:
+    auto_match: 0.94
+    review: 0.80

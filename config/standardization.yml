@@ -1,0 +1,104 @@
+# Reference lists used to standardize names, addresses and product
+# descriptions before matching. Changing a list changes match results,
+# so changes go through the domain owner.
+
+legal_suffixes:          # removed from company names, longest first
+  - S DE RL DE CV
+  - SAPI DE CV
+  - SA DE CV
+  - S A DE C V
+  - SA
+  - SC
+
+name_abbreviations:      # expanded before comparing
+  ABTS: ABARROTES
+  ABARR: ABARROTES
+  MINI SUPER: MINISUPER
+  MISC: MISCELANEA
+
+business_words:          # describe the kind of business, not which one
+  - ABARROTES
+  - MINISUPER
+  - TIENDA
+  - DEPOSITO
+  - CREMERIA
+  - MISCELANEA
+  - RESTAURANTE
+  - BAR
+  - CENADURIA
+  - VINOS Y LICORES
+  - COMERCIALIZADORA
+  - DISTRIBUIDORA
+  - GRUPO COMERCIAL
+  - OPERADORA
+  - SERVICIOS COMERCIALES
+
+company_words:           # a legal name with one of these belongs to a company
+  - COMERCIALIZADORA
+  - DISTRIBUIDORA
+  - GRUPO COMERCIAL
+  - OPERADORA
+  - SERVICIOS COMERCIALES
+
+stopwords: [LA, EL, LOS, LAS, DE, DEL, Y]
+
+street_types:            # every spelling maps to one canonical form
+  AVENIDA: AV
+  AV: AV
+  CALLE: CALLE
+  C: CALLE
+  CALZADA: CALZ
+  CALZ: CALZ
+  BOULEVARD: BLVD
+  BLVD: BLVD
+
+generic_tax_ids:         # shared by many unrelated customers, never evidence of a match
+  - XAXX010101000
+  - XEXX010101000
+
+states:                  # ERP state codes
+  CMX: Ciudad de México
+  MEX: Estado de México
+  JAL: Jalisco
+  NLE: Nuevo León
+  PUE: Puebla
+  GUA: Guanajuato
+  QUE: Querétaro
+  YUC: Yucatán
+  VER: Veracruz
+  SON: Sonora
+
+product_abbreviations:
+  LIM: LIMON
+  NAT: NATURAL
+  MULTIUS: MULTIUSOS
+
+product_noise_words:     # words a source adds that say nothing about the item
+  - BEBIDA
+  - BOTANA
+  - LIMPIADOR
+  - PROMO
+
+categories:              # every source's category label mapped to one list
+  BEBIDAS: Beverages
+  BEVERAGES: Beverages
+  BOTANAS: Snacks
+  SNACKS: Snacks
+  LIMPIEZA: Home care
+  HOME CARE: Home care
+  ABARROTES: Grocery
+  GROCERY: Grocery
+  LACTEOS: Dairy
+  DAIRY: Dairy
+
+postal_prefixes:         # first two digits of the postal code (SEPOMEX ranges)
+  Ciudad de México: [1, 16]
+  Estado de México: [50, 57]
+  Jalisco: [44, 49]
+  Nuevo León: [64, 67]
+  Puebla: [72, 75]
+  Guanajuato: [36, 38]
+  Querétaro: [76, 76]
+  Yucatán: [97, 97]
+  Veracruz: [91, 96]
+  Sonora: [83, 85]

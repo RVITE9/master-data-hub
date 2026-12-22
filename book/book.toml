@@ -1,0 +1,18 @@
+[book]
+title = "Master Data Hub"
+description = "How customer and product records from several systems become one trusted golden record, and how it stays that way."
+authors = ["Raymundo Vite"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "build"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+no-section-label = false
+
+[output.html.search]
+enable = true

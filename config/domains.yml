@@ -1,0 +1,51 @@
+# Master data domains: who owns them, who looks after them, and where the
+# records come from. The owner is accountable for the definitions and signs
+# off on rule changes. The steward works the review queue day to day.
+
+customer:
+  description: Businesses we sell to, from small neighborhood stores to regional chains.
+  owner: Commercial Finance
+  steward: Customer Master Data team
+  system_of_record: erp
+  review_sla_days: 5
+  sources:
+    erp:
+      file: erp_customers.csv
+      key: customer_no
+      system: ERP, billing and credit
+      source_owner: Credit and Collections
+    crm:
+      file: crm_accounts.csv
+      key: account_id
+      system: CRM, accounts created by the sales force
+      source_owner: Sales Operations
+    app:
+      file: app_users.csv
+      key: user_id
+      system: B2B ordering app, self sign-up
+      source_owner: E-commerce
+  critical_attributes: [legal_name, tax_id, street, postal_code, phone, email]
+
+product:
+  description: Items we sell, one record per sellable unit (brand, variant and pack size).
+  owner: Category Management
+  steward: Product Data team
+  system_of_record: pim
+  review_sla_days: 3
+  sources:
+    erp:
+      file: erp_materials.csv
+      key: material
+      system: ERP, material master
+      source_owner: Supply Chain Planning
+    pim:
+      file: pim_products.csv
+      key: product_id
+      system: PIM, product information
+      source_owner: Category Management
+    dist:
+      file: dist_catalog.csv
+      key: dist_code
+      system: Wholesaler catalog feed
+      source_owner: Wholesale channel team
+  critical_attributes: [product_name, brand, gtin, net_content]

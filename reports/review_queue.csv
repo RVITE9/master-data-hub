@@ -1,0 +1,12 @@
+domain,left_key,right_key,left_golden_id,right_golden_id,score,features
+customer,app:u000841,crm:001A002527,CUS-000888,CUS-001102,1.0,"{""name"": 1.0, ""phone"": null, ""email"": null, ""street"": null, ""postal_code"": null}"
+customer,app:u000643,crm:001A000040,CUS-000131,CUS-000016,0.95,"{""name"": 0.95, ""phone"": null, ""email"": null, ""street"": null, ""postal_code"": null}"
+customer,crm:001A001074,erp:1001536,CUS-000982,CUS-001260,0.9451,"{""name"": null, ""phone"": 1.0, ""email"": null, ""street"": 0.854, ""postal_code"": null}"
+customer,crm:001A000591,erp:1000831,CUS-000943,CUS-001204,0.9381,"{""name"": null, ""phone"": 1.0, ""email"": null, ""street"": 0.835, ""postal_code"": null}"
+customer,crm:001A000777,erp:1001100,CUS-000964,CUS-001223,0.9377,"{""name"": null, ""phone"": null, ""email"": null, ""street"": 0.896, ""postal_code"": 1.0}"
+customer,crm:001A000920,erp:1001294,CUS-000976,CUS-001242,0.9359,"{""name"": null, ""phone"": null, ""email"": null, ""street"": 0.893, ""postal_code"": 1.0}"
+customer,crm:001A000908,erp:1001281,CUS-000975,CUS-001240,0.7838,"{""name"": 0.475, ""phone"": 1.0, ""email"": null, ""street"": 1.0, ""postal_code"": 1.0}"
+customer,crm:001A001282,erp:1001817,CUS-000999,CUS-001280,0.7838,"{""name"": 0.475, ""phone"": 1.0, ""email"": null, ""street"": 1.0, ""postal_code"": 1.0}"
+customer,crm:001A001991,erp:1002796,CUS-001061,CUS-001376,0.7767,"{""name"": 0.95, ""phone"": 1.0, ""email"": null, ""street"": 0.0, ""postal_code"": null}"
+customer,crm:001A000197,erp:1000300,CUS-000910,CUS-001163,0.7186,"{""name"": 0.317, ""phone"": 1.0, ""email"": null, ""street"": 1.0, ""postal_code"": 1.0}"
+customer,crm:001A000564,erp:1000786,CUS-000940,CUS-001198,0.6853,"{""name"": 0.95, ""phone"": 1.0, ""email"": null, ""street"": 0.0, ""postal_code"": 0.0}"

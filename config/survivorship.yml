@@ -1,0 +1,32 @@
+# Which value wins when the sources disagree, attribute by attribute.
+#
+# Strategies
+#   source_priority: first source in the list that has a value
+#   most_recent:     value from the most recently updated record
+#   most_frequent:   value that appears on the most records, ties to most recent
+#
+# valid_only: ignore values that failed validation during standardization.
+# format: name_case turns names typed in all capitals or all lower case
+#         into the usual mixed case.
+# group: attributes in the same group come from the same record, so an
+#        address is never assembled from two different places.
+
+customer:
+  legal_name:   {strategy: source_priority, sources: [erp]}
+  trade_name:   {strategy: source_priority, sources: [crm, app], format: name_case}
+  tax_id:       {strategy: most_frequent, valid_only: true, sources: [erp, crm]}
+  segment:      {strategy: source_priority, sources: [crm]}
+  street:       {strategy: most_recent, group: address, sources: [erp, crm]}
+  postal_code:  {strategy: most_recent, group: address, sources: [erp, crm]}
+  city:         {strategy: most_recent, group: address, sources: [erp, crm]}
+  state:        {strategy: most_recent, group: address, sources: [erp, crm]}
+  phone:        {strategy: most_frequent, valid_only: true, sources: [erp, crm, app]}
+  email:        {strategy: most_recent, valid_only: true, sources: [app, crm]}
+
+product:
+  product_name: {strategy: source_priority, sources: [pim, erp, dist]}
+  brand:        {strategy: source_priority, sources: [pim, erp, dist]}
+  category:     {strategy: source_priority, sources: [pim, erp, dist]}
+  gtin:         {strategy: most_frequent, valid_only: true, sources: [pim, erp, dist]}
+  net_content:  {strategy: source_priority, sources: [pim, erp, dist]}
+  erp_material: {strategy: most_recent, sources: [erp], prefer: {status: ACTIVE}}

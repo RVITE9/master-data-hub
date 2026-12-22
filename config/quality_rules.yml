@@ -1,0 +1,158 @@
+# Data quality rules. Source rules say how fit each system's records are,
+# and point the owner of that system to what needs fixing at the origin.
+# Golden rules protect the master data itself.
+#
+# severity: error   -> the run is not certified
+# severity: warning -> reported to the source owner, does not block
+#
+# completeness: share of records with a value          (min)
+# validity:     share of present values that are valid (min)
+# unique:       no value appears twice
+# linked_once:  every source record belongs to exactly one golden record
+# condition:    share of records where the condition holds (min)
+
+rules:
+  - name: erp_customer_rfc_present
+    domain: customer
+    table: std.customer
+    where: source = 'erp'
+    type: completeness
+    column: tax_id
+    min: 0.95
+    severity: warning
+    owner: Credit and Collections
+
+  - name: erp_customer_rfc_valid
+    domain: customer
+    table: std.customer
+    where: source = 'erp'
+    type: validity
+    column: tax_id
+    min: 0.95
+    severity: warning
+    owner: Credit and Collections
+
+  - name: crm_customer_email_present
+    domain: customer
+    table: std.customer
+    where: source = 'crm'
+    type: completeness
+    column: email
+    min: 0.80
+    severity: warning
+    owner: Sales Operations
+
+  - name: crm_customer_postal_code_present
+    domain: customer
+    table: std.customer
+    where: source = 'crm'
+    type: completeness
+    column: postal_code
+    min: 0.75
+    severity: warning
+    owner: Sales Operations
+
+  - name: customer_phone_valid
+    domain: customer
+    table: std.customer
+    type: validity
+    column: phone
+    min: 0.98
+    severity: warning
+    owner: Customer Master Data team
+
+  - name: customer_email_valid
+    domain: customer
+    table: std.customer
+    type: validity
+    column: email
+    min: 0.99
+    severity: warning
+    owner: Customer Master Data team
+
+  - name: customer_records_linked_once
+    domain: customer
+    table: std.customer
+    type: linked_once
+    severity: error
+    owner: Customer Master Data team
+
+  - name: golden_customer_rfc_unique
+    domain: customer
+    table: mdm.golden_customer
+    type: unique
+    column: tax_id
+    severity: error
+    owner: Commercial Finance
+
+  - name: golden_customer_has_name
+    domain: customer
+    table: mdm.golden_customer
+    type: condition
+    condition: coalesce(trade_name, legal_name) IS NOT NULL
+    min: 1.0
+    severity: error
+    owner: Customer Master Data team
+
+  - name: golden_billed_customer_has_rfc
+    domain: customer
+    table: mdm.golden_customer
+    where: sources LIKE '%erp%'
+    type: completeness
+    column: tax_id
+    min: 0.95
+    severity: warning
+    owner: Commercial Finance
+
+  - name: erp_material_gtin_valid
+    domain: product
+    table: std.product
+    where: source = 'erp'
+    type: validity
+    column: gtin
+    min: 0.95
+    severity: warning
+    owner: Supply Chain Planning
+
+  - name: dist_catalog_gtin_present
+    domain: product
+    table: std.product
+    where: source = 'dist'
+    type: completeness
+    column: gtin
+    min: 0.90
+    severity: warning
+    owner: Wholesale channel team
+
+  - name: product_records_linked_once
+    domain: product
+    table: std.product
+    type: linked_once
+    severity: error
+    owner: Product Data team
+
+  - name: golden_product_gtin_unique
+    domain: product
+    table: mdm.golden_product
+    type: unique
+    column: gtin
+    severity: error
+    owner: Category Management
+
+  - name: golden_product_gtin_present
+    domain: product
+    table: mdm.golden_product
+    type: completeness
+    column: gtin
+    min: 1.0
+    severity: warning
+    owner: Category Management
+
+  - name: golden_product_net_content_present
+    domain: product
+    table: mdm.golden_product
+    type: completeness
+    column: net_content
+    min: 1.0
+    severity: error
+    owner: Product Data team
