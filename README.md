@@ -59,6 +59,8 @@ Why they were merged
 
 The full explanation, including the rules as configured and the design decisions, is in the project book under [`book/`](book/src/SUMMARY.md). The rule chapters are generated from `config/`, so the documentation can't drift from what the pipeline does. The current results are in [`reports/scorecard.md`](reports/scorecard.md) and `reports/dashboard.html`.
 
+DMBOK map: [how this project maps to the DAMA-DMBOK knowledge areas](https://github.com/RVITE9/RVITE9/blob/main/dmbok-alignment.md), next to the other reference project.
+
 ## Run it
 
 ```bash
